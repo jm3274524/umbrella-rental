@@ -97,13 +97,11 @@
     /* ── 큰 버튼 ─────────────────────────────── */
     .action {
       display: block; width: 100%; text-align: left;
-      border: none; border-radius: 3px; padding: 18px 20px;
+      border: none; border-radius: 3px; padding: 24px 20px;
       margin-bottom: 10px; color: #fff; cursor: pointer;
-      font-family: inherit;
+      font-family: inherit; font-size: 1.25rem; font-weight: 600;
       transition: transform .08s ease, filter .15s ease;
     }
-    .action .t { display: block; font-size: 1.25rem; font-weight: 600; }
-    .action .s { display: block; font-size: .8125rem; margin-top: 3px; opacity: .85; }
     .action.rent   { background: var(--pen); }
     .action.giveback { background: var(--pen-green); }
     .action:hover  { filter: brightness(.94); }
@@ -212,14 +210,8 @@
 
     <!-- 화면 1: 시작 -->
     <div id="home" class="screen active">
-      <button class="action rent" onclick="show('rent')">
-        <span class="t">대여하기</span>
-        <span class="s">이름과 학번만 적으면 됩니다</span>
-      </button>
-      <button class="action giveback" onclick="show('return')">
-        <span class="t">반납하기</span>
-        <span class="s">학번으로 찾아서 돌려놓습니다</span>
-      </button>
+      <button class="action rent" onclick="show('rent')">대여하기</button>
+      <button class="action giveback" onclick="show('return')">반납하기</button>
 
       <div class="note">
         <p>우산은 대여한 날로부터 <b>일주일 안에</b> 돌려주세요.</p>
@@ -274,7 +266,7 @@
     <!-- 화면 4: 대여 완료 -->
     <div id="rentDone" class="screen">
       <span class="stamp rent">대여 완료</span>
-      <h2 id="doneTitle">대여가 완료되었어요</h2>
+      <h2 id="doneTitle">대여가 완료되었어요!</h2>
       <table class="info">
         <tr><th>이름</th>      <td id="doneName"></td></tr>
         <tr><th>학번</th>      <td id="doneSid" class="num"></td></tr>
@@ -290,7 +282,7 @@
     <!-- 화면 5: 반납 완료 -->
     <div id="returnDone" class="screen">
       <span class="stamp giveback">반납 완료</span>
-      <h2 id="returnDoneTitle">반납이 완료되었어요</h2>
+      <h2 id="returnDoneTitle">반납이 완료되었어요!</h2>
       <table class="info">
         <tr><th>이름</th>     <td id="returnDoneName"></td></tr>
         <tr><th>대여일시</th> <td id="returnDoneRented" class="num"></td></tr>
@@ -425,7 +417,7 @@
 
       msg.textContent = '';
       btn.disabled = true;
-      btn.textContent = '처리 중...';
+      btn.textContent = '처리 중…';
 
       try {
         const ref = doc(db, 'active', sid);
@@ -440,7 +432,7 @@
         const saved = await getDoc(ref);
         const rentedAt = saved.data().rentedAt ? saved.data().rentedAt.toDate() : new Date();
 
-        document.getElementById('doneTitle').textContent = `${name}님, 대여가 완료되었어요`;
+        document.getElementById('doneTitle').textContent = `${name}님, 대여가 완료되었어요!`;
         document.getElementById('doneName').textContent = name;
         document.getElementById('doneSid').textContent  = sid;
         document.getElementById('doneTime').textContent = fmtDateTime(rentedAt);
@@ -469,7 +461,7 @@
       }
 
       btn.disabled = true;
-      btn.textContent = '조회 중...';
+      btn.textContent = '조회 중…';
 
       try {
         const snap = await getDoc(doc(db, 'active', sid));
@@ -492,7 +484,7 @@
         if (isOverdue(rentedAt, now)) {
           const warn = document.createElement('span');
           warn.className = 'overdue';
-          warn.textContent = '반납 기한이 지났어요';
+          warn.textContent = '반납 기한이 지났어요!';
           cell.appendChild(warn);
         }
 
@@ -512,7 +504,7 @@
       const btn = document.getElementById('returnBtn');
 
       btn.disabled = true;
-      btn.textContent = '처리 중...';
+      btn.textContent = '처리 중…';
 
       try {
         const activeRef = doc(db, 'active', currentSid);
@@ -534,7 +526,7 @@
         await batch.commit();
 
         const rentedAt = data.rentedAt.toDate();
-        document.getElementById('returnDoneTitle').textContent   = `${data.name}님, 반납이 완료되었어요`;
+        document.getElementById('returnDoneTitle').textContent   = `${data.name}님, 반납이 완료되었어요!`;
         document.getElementById('returnDoneName').textContent    = data.name;
         document.getElementById('returnDoneRented').textContent  = fmtDateTime(rentedAt);
         document.getElementById('returnDoneElapsed').textContent = elapsedText(rentedAt, now);

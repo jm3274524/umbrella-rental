@@ -53,11 +53,12 @@
 
     /* ── 머리말 ─────────────────────────────── */
     .mast { margin-bottom: 28px; }
-    .mark { display: block; width: 150px; height: 113px; margin-bottom: 12px; }
+    .mark { display: block; width: 190px; height: 111px; margin-bottom: 12px; }
     .mark .canopy { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
     .mark .stick  { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
     .mark .base { stroke: var(--ink-30); stroke-width: 1; opacity: .5; }
     .mark .fx { font-family: var(--mono); font-size: 11px; fill: var(--pen); opacity: .7; }
+    .mark .fx.sm { font-size: 9.5px; }
 
     @media (prefers-reduced-motion: no-preference) {
       .mark .canopy { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw .9s ease-out forwards; }
@@ -74,7 +75,7 @@
 
     /* 안쪽 화면에서는 머리말을 줄여 본문을 끌어올린다 */
     .inner .mast { margin-bottom: 20px; }
-    .inner .mark { width: 72px; height: 54px; margin-bottom: 6px; }
+    .inner .mark { width: 92px; height: 54px; margin-bottom: 6px; }
     .inner .dept { font-size: .75rem; }
     .inner h1    { font-size: 1.1875rem; }
     .inner .mark .fx { display: none; }
@@ -183,10 +184,12 @@
 <body ontouchstart="">
   <div class="wrap">
     <header class="mast">
-      <svg class="mark" viewBox="0 0 160 120" aria-hidden="true">
+      <svg class="mark" viewBox="0 0 212 124" aria-hidden="true">
         <path class="canopy" d="M20 76 Q80 -40 140 76"></path>
         <path class="stick" d="M80 18 V98 Q80 114 66 114 Q52 114 52 100"></path>
         <text class="fx" x="156" y="26" text-anchor="end">y = −x²</text>
+        <text class="fx" x="72" y="64" text-anchor="end">x = 0</text>
+        <text class="fx sm" x="92" y="110">(x−a)²+(y−b)²=r²</text>
       </svg>
       <p class="dept">부산대학교 수학과</p>
       <h1>우산 대여 서비스</h1>

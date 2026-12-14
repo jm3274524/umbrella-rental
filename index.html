@@ -18,7 +18,9 @@
       --ink-30:     #a7aebe;
       --rule:       #dfe3e9;
       --pen:        #2446c4;
+      --pen-dark:   #1b36a0;
       --pen-green:  #0e7a57;
+      --pen-green-dark: #0a5c42;
       --pen-red:    #cc1f2e;
 
       --sans: 'IBM Plex Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif;
@@ -26,6 +28,14 @@
     }
 
     * { box-sizing: border-box; }
+
+    /* 휴대폰에서 누를 때 브라우저가 덮어씌우는 반투명 막·파란 박스를 끈다 */
+    button {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
 
     body {
       margin: 0;
@@ -97,7 +107,9 @@
     .action.rent   { background: var(--pen); }
     .action.giveback { background: var(--pen-green); }
     .action:hover  { filter: brightness(.94); }
-    .action:active { transform: translateY(1px); filter: brightness(.88); }
+    .action:active, .action.pressed { transform: translateY(1px); filter: none; }
+    .action.rent:active,     .action.rent.pressed     { background: var(--pen-dark); }
+    .action.giveback:active, .action.giveback.pressed { background: var(--pen-green-dark); }
 
     /* ── 빨간펜 메모 ─────────────────────────── */
     .note {
@@ -114,7 +126,7 @@
       color: var(--ink-60); font-size: .875rem; padding: 6px 0; margin-bottom: 12px;
     }
     .back span { margin-right: 7px; }
-    .back:hover { color: var(--ink); }
+    .back:hover, .back:active, .back.pressed { color: var(--ink); }
 
     h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 20px; }
 
@@ -150,7 +162,10 @@
     .submit.ghost    { background: none; color: var(--ink-60); border: 1px solid var(--ink-30); font-weight: 500; }
     .submit.ghost:hover { color: var(--ink); border-color: var(--ink-60); filter: none; }
     .submit:hover    { filter: brightness(.94); }
-    .submit:active   { transform: translateY(1px); filter: brightness(.88); }
+    .submit:active, .submit.pressed { transform: translateY(1px); filter: none; }
+    .submit.rent:active,     .submit.rent.pressed     { background: var(--pen-dark); }
+    .submit.giveback:active, .submit.giveback.pressed { background: var(--pen-green-dark); }
+    .submit.ghost:active,    .submit.ghost.pressed    { background: rgba(26,39,64,.07); border-color: var(--ink-60); color: var(--ink); }
     .submit:disabled { background: var(--ink-30); cursor: not-allowed; transform: none; filter: none; }
 
     .error { color: var(--pen-red); font-size: .8125rem; line-height: 1.6; margin: 14px 0 0; }
@@ -541,6 +556,53 @@
       if (err && err.code === 'permission-denied') return fallback;
       return (err && err.message) ? err.message : fallback;
     }
+
+    /* ── 휴대폰에서 길게 누를 때 ──────────────────────
+       운영체제가 길게 누르기를 가져가면 눌림 상태가 풀리고 클릭도 안 되는 일이 있다.
+       눌린 표시는 class로 직접 붙여 두고, 손을 뗄 때 클릭을 확실히 일으킨다. */
+    let manualClick = false;
+
+    document.querySelectorAll('button').forEach(btn => {
+      let downAt = 0;
+
+      btn.addEventListener('pointerdown', () => {
+        if (btn.disabled) return;
+        downAt = Date.now();
+        btn.classList.add('pressed');
+      });
+
+      btn.addEventListener('pointerup', e => {
+        btn.classList.remove('pressed');
+        if (btn.disabled || e.pointerType !== 'touch') return;
+
+        const r = btn.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right
+                    && e.clientY >= r.top  && e.clientY <= r.bottom;
+
+        // 길게 눌렀다 버튼 안에서 뗀 경우에만 직접 클릭시킨다
+        if (inside && Date.now() - downAt > 400) {
+          manualClick = true;
+          btn.click();
+          setTimeout(() => { manualClick = false; }, 400);
+        }
+      });
+
+      btn.addEventListener('pointerleave', () => btn.classList.remove('pressed'));
+    });
+
+    // 손가락이 어디서 떨어지든 눌린 표시는 지운다
+    const clearPressed = () =>
+      document.querySelectorAll('.pressed').forEach(b => b.classList.remove('pressed'));
+    document.addEventListener('pointerup', clearPressed);
+    document.addEventListener('pointercancel', clearPressed);
+
+    // 브라우저가 뒤늦게 보내는 진짜 클릭은 무시한다 (두 번 실행 방지)
+    document.addEventListener('click', e => {
+      if (e.isTrusted && manualClick && e.target.closest('button')) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    }, true);
 
     // HTML의 onclick에서 부를 수 있도록 바깥(window)에 등록
     window.show = show;

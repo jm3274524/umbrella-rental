@@ -3,201 +3,297 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F9F7">
   <title>우산 대여</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Noto Sans KR', sans-serif; background: #f1f4f9; margin: 0; padding: 24px 16px;
-           word-break: keep-all; }
-    .wrap { max-width: 420px; margin: 0 auto; }
-    h1 { text-align: center; }
-    h1 span { display: block; }
-    .logo { font-size: 60px; }
-    .sub-title { font-size: 20px; }
-    button, input { font-family: inherit; }
+    :root {
+      --paper:      #f8f9f7;
+      --grid:       #e4eaf3;
+      --grid-bold:  #d2dced;
+      --ink:        #1a2740;
+      --ink-60:     #5d6880;
+      --ink-30:     #a7aebe;
+      --rule:       #dfe3e9;
+      --pen:        #2446c4;
+      --pen-green:  #0e7a57;
+      --pen-red:    #cc1f2e;
 
-    /* 화면은 기본으로 숨기고, active가 붙은 것만 보이기 */
-    .screen { display: none; }
-    .screen.active { display: block; }
-
-    .big-btn { display: flex; width: 100%; padding: 20px; margin-bottom: 12px; border: none;
-               border-radius: 14px; color: white; font-size: 18px; text-align: left;
-               cursor: pointer; align-items: center; gap: 16px; }
-    .btn-icon { font-size: 32px; }
-    .btn-text { display: flex; flex-direction: column; gap: 4px; }
-    .btn-text strong { font-size: 20px; }
-
-    .blue  { background: #2563eb; }
-    .green { background: #059669; }
-    .card  { background: white; border-radius: 14px; padding: 20px; }
-    label  { display: block; font-weight: bold; margin: 12px 0 6px; }
-    input[type=text] { width: 100%; box-sizing: border-box; padding: 12px;
-                       border: 1px solid #ddd; border-radius: 10px; font-size: 16px; }
-    .back  { background: none; border: none; color: #666; cursor: pointer; margin-bottom: 8px; }
-    .arrow { margin-right: 6px; }
-    .submit { width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 10px;
-              color: white; font-size: 16px; cursor: pointer; }
-
-    .done { text-align: center; }
-    .done-icon { font-size: 48px; }
-    .info { width: 100%; border-collapse: collapse; margin: 16px 0; text-align: left; }
-    .info th { width: 35%; color: #666; font-weight: normal; padding: 10px 0; border-bottom: 1px solid #eee; }
-    .info td { font-weight: bold; padding: 10px 0; border-bottom: 1px solid #eee; }
-
-    .big-btn, .submit { transition: background 0.15s, transform 0.1s; }
-    .blue:hover  { background: #1d4ed8; }
-    .blue:active { background: #1e40af; transform: scale(0.97); }
-    .green:hover  { background: #047857; }
-    .green:active { background: #065f46; transform: scale(0.97); }
-    .back:hover { color: #111; }
-
-    .error { color: #dc2626; font-size: 13px; margin-top: 12px; }
-
-    .warn {
-      background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;
-      border-radius: 12px; padding: 10px 14px; font-size: 14px;
-      line-height: 1.5; margin-top: 16px;
+      --sans: 'IBM Plex Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
     }
-    .warn p { margin: 6px 0; }
-    .warn b { color: #c2410c; }
-    .done .warn { text-align: left; }
-    .alert {
-      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
-      border-radius: 14px; padding: 12px 16px; font-size: 14px; margin-top: 4px;
-    }
-    .alert p { margin: 4px 0; }
-    .overdue { color: #dc2626; font-size: 12px; font-weight: normal; margin-left: 6px; }
 
-    .agree { display: flex; align-items: flex-start; gap: 8px; color: #475569; line-height: 1.5;
-             font-weight: normal; font-size: 12px; }
-    .agree input { width: 14px; height: 14px; margin: 2px 0 0 0; flex-shrink: 0; }
+    * { box-sizing: border-box; }
 
     body {
+      margin: 0;
+      padding: 32px 20px 56px;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      word-break: keep-all;
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
       touch-action: manipulation;
-    }
-    input {
-      -webkit-user-select: text;
-      user-select: text;
-      -webkit-touch-callout: default;
+
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        linear-gradient(var(--grid-bold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-bold) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
     }
 
-    /* 처리 중(disabled)일 때는 회색 — 반드시 맨 아래에! */
-    .submit:disabled { background: #9ca3af; cursor: not-allowed; transform: none; }
+    .wrap { max-width: 27rem; margin: 0 auto; }
+
+    /* ── 머리말 ─────────────────────────────── */
+    .mast { margin-bottom: 28px; }
+    .mark { display: block; width: 150px; height: 113px; margin-bottom: 12px; }
+    .mark .canopy { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+    .mark .stick  { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+    .mark .base { stroke: var(--ink-30); stroke-width: 1; opacity: .5; }
+    .mark .fx { font-family: var(--mono); font-size: 11px; fill: var(--pen); opacity: .7; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mark .canopy { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw .9s ease-out forwards; }
+      .mark .stick  { opacity: 0; animation: fade .4s ease-out .7s forwards; }
+      .mark .fx     { opacity: 0; animation: fade .4s ease-out 1s forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes fade { to { opacity: 1; } }
+      .mark .fx { animation-name: fadeDim; }
+      @keyframes fadeDim { to { opacity: .7; } }
+    }
+
+    .dept { font-size: .8125rem; font-weight: 500; color: var(--pen); margin: 0 0 2px; }
+    h1 { font-size: 1.9375rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin: 0; }
+
+    /* 안쪽 화면에서는 머리말을 줄여 본문을 끌어올린다 */
+    .inner .mast { margin-bottom: 20px; }
+    .inner .mark { width: 72px; height: 54px; margin-bottom: 6px; }
+    .inner .dept { font-size: .75rem; }
+    .inner h1    { font-size: 1.1875rem; }
+    .inner .mark .fx { display: none; }
+
+    /* ── 화면 전환 ───────────────────────────── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ── 큰 버튼 ─────────────────────────────── */
+    .action {
+      display: block; width: 100%; text-align: left;
+      border: none; border-radius: 3px; padding: 18px 20px;
+      margin-bottom: 10px; color: #fff; cursor: pointer;
+      font-family: inherit;
+      transition: transform .08s ease, filter .15s ease;
+    }
+    .action .t { display: block; font-size: 1.25rem; font-weight: 600; }
+    .action .s { display: block; font-size: .8125rem; margin-top: 3px; opacity: .85; }
+    .action.rent   { background: var(--pen); }
+    .action.giveback { background: var(--pen-green); }
+    .action:hover  { filter: brightness(.94); }
+    .action:active { transform: translateY(1px); filter: brightness(.88); }
+
+    /* ── 빨간펜 메모 ─────────────────────────── */
+    .note {
+      border-left: 2px solid var(--pen-red);
+      padding-left: 13px; margin: 26px 0 0;
+      color: var(--pen-red); font-size: .8125rem; line-height: 1.65;
+    }
+    .note p { margin: 5px 0; }
+    .note b { font-weight: 600; }
+
+    /* ── 돌아가기 ────────────────────────────── */
+    .back {
+      background: none; border: none; cursor: pointer; font-family: inherit;
+      color: var(--ink-60); font-size: .875rem; padding: 6px 0; margin-bottom: 12px;
+    }
+    .back span { margin-right: 7px; }
+    .back:hover { color: var(--ink); }
+
+    h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 20px; }
+
+    /* ── 공책 줄 입력칸 ──────────────────────── */
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: .875rem; color: var(--ink-60); margin-bottom: 4px; }
+    .field input {
+      width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
+      padding: 10px 8px; border: none; border-bottom: 2px solid var(--ink-30);
+      border-radius: 2px 2px 0 0; background: rgba(255,255,255,.72);
+      -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+    }
+    .field input.num { font-family: var(--mono); letter-spacing: .06em; }
+    .field input::placeholder { color: var(--ink-30); letter-spacing: normal; }
+    .field input:focus { outline: none; border-bottom-color: var(--pen); background: #fff; }
+
+    /* ── 동의 ───────────────────────────────── */
+    .agree {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: .8125rem; color: var(--ink-60); line-height: 1.6;
+      margin: 22px 0 0; cursor: pointer;
+    }
+    .agree input { width: 15px; height: 15px; margin: 3px 0 0; flex-shrink: 0; accent-color: var(--pen); }
+
+    /* ── 제출 버튼 ───────────────────────────── */
+    .submit {
+      width: 100%; margin-top: 26px; padding: 16px; border: none; border-radius: 3px;
+      color: #fff; font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: transform .08s ease, filter .15s ease;
+    }
+    .submit.rent     { background: var(--pen); }
+    .submit.giveback { background: var(--pen-green); }
+    .submit.ghost    { background: none; color: var(--ink-60); border: 1px solid var(--ink-30); font-weight: 500; }
+    .submit.ghost:hover { color: var(--ink); border-color: var(--ink-60); filter: none; }
+    .submit:hover    { filter: brightness(.94); }
+    .submit:active   { transform: translateY(1px); filter: brightness(.88); }
+    .submit:disabled { background: var(--ink-30); cursor: not-allowed; transform: none; filter: none; }
+
+    .error { color: var(--pen-red); font-size: .8125rem; line-height: 1.6; margin: 14px 0 0; }
+    .error:empty { display: none; }
+
+    /* ── 확인 도장 ───────────────────────────── */
+    .stamp {
+      display: inline-block; border: 2px solid currentColor; border-radius: 4px;
+      padding: 5px 13px; font-size: .9375rem; font-weight: 600; letter-spacing: .02em;
+      transform: rotate(-3deg); margin-bottom: 18px;
+      box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px currentColor;
+    }
+    .stamp.rent     { color: var(--pen); }
+    .stamp.giveback { color: var(--pen-green); }
+
+    /* ── 정보 표 ─────────────────────────────── */
+    .info { width: 100%; border-collapse: collapse; margin: 18px 0 0; }
+    .info th {
+      width: 36%; text-align: left; font-weight: 400; font-size: .875rem;
+      color: var(--ink-60); padding: 11px 0; vertical-align: top;
+    }
+    .info td { padding: 11px 0; font-weight: 500; vertical-align: top; }
+    .info tr + tr th, .info tr + tr td { border-top: 1px solid var(--rule); }
+    .info .num { font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
+    .overdue { display: block; color: var(--pen-red); font-family: var(--sans); font-size: .75rem; font-weight: 400; margin-top: 2px; }
+
+    :focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
   </style>
 </head>
 
 <body ontouchstart="">
   <div class="wrap">
-    <h1>
-      <span class="logo">☂️</span>
-      <span class="sub-title">부산대학교 수학과</span>
-      우산 대여 서비스
-    </h1>
+    <header class="mast">
+      <svg class="mark" viewBox="0 0 160 120" aria-hidden="true">
+        <path class="canopy" d="M20 76 Q80 -40 140 76"></path>
+        <path class="stick" d="M80 18 V98 Q80 114 66 114 Q52 114 52 100"></path>
+        <text class="fx" x="156" y="26" text-anchor="end">y = −x²</text>
+      </svg>
+      <p class="dept">부산대학교 수학과</p>
+      <h1>우산 대여 서비스</h1>
+    </header>
 
     <!-- 화면 1: 시작 -->
     <div id="home" class="screen active">
-      <button class="big-btn blue" onclick="show('rent')">
-        <span class="btn-icon">☔</span>
-        <span class="btn-text"><strong>대여하기</strong></span>
+      <button class="action rent" onclick="show('rent')">
+        <span class="t">대여하기</span>
+        <span class="s">이름과 학번만 적으면 됩니다</span>
       </button>
-      <button class="big-btn green" onclick="show('return')">
-        <span class="btn-icon">🌂</span>
-        <span class="btn-text"><strong>반납하기</strong></span>
+      <button class="action giveback" onclick="show('return')">
+        <span class="t">반납하기</span>
+        <span class="s">학번으로 찾아서 돌려놓습니다</span>
       </button>
 
-      <div class="alert">
-        <p>🎥 <b>이곳은 CCTV 촬영 구역입니다.</b></p>
-        <p>⏰ 우산은 대여일로부터 <b>일주일 이내</b> 반드시 반납해 주세요.</p>
+      <div class="note">
+        <p>우산은 대여한 날로부터 <b>일주일 안에</b> 돌려주세요.</p>
+        <p>대여·반납 구역은 CCTV로 녹화됩니다.</p>
       </div>
     </div>
 
     <!-- 화면 2: 대여 -->
     <div id="rent" class="screen">
-      <button class="back" onclick="show('home')"><span class="arrow">←</span>처음으로</button>
-      <div class="card">
-        <h3>대여 정보 입력</h3>
+      <button class="back" onclick="show('home')"><span>←</span>처음으로</button>
+      <h2>대여 정보</h2>
+
+      <div class="field">
         <label for="name">이름</label>
-        <input type="text" id="name" placeholder="홍길동">
-        <label for="sid">학번</label>
-        <input type="text" id="sid" placeholder="학번 9자리"
-               inputmode="numeric" maxlength="9" oninput="onlyDigits(this)">
-
-        <div class="warn">
-          <p>⏰ 우산은 <b>일주일 이내에 반드시 반납</b>해야 합니다.</p>
-        </div>
-
-        <label class="agree">
-          <input type="checkbox" id="agree">
-          <span>우산 대여·반납 확인을 위해 이름과 학번 수집에 동의합니다.</span>
-        </label>
-
-        <button class="submit blue" id="rentBtn" onclick="submitRent()">대여하기</button>
-        <p id="rentMsg" class="error"></p>
+        <input type="text" id="name" placeholder="홍길동" autocomplete="off">
       </div>
+      <div class="field">
+        <label for="sid">학번</label>
+        <input type="text" id="sid" class="num" placeholder="9자리"
+               inputmode="numeric" maxlength="9" autocomplete="off" oninput="onlyDigits(this)">
+      </div>
+
+      <div class="note">
+        <p>우산은 대여한 날로부터 <b>일주일 안에</b> 돌려주세요.</p>
+        <p>다른 사람의 이름이나 학번을 적으면 학칙에 따라 처벌받을 수 있습니다.</p>
+      </div>
+
+      <label class="agree">
+        <input type="checkbox" id="agree">
+        <span>우산 대여·반납 확인을 위해 이름과 학번 수집에 동의합니다.</span>
+      </label>
+
+      <button class="submit rent" id="rentBtn" onclick="submitRent()">대여하기</button>
+      <p id="rentMsg" class="error"></p>
     </div>
 
     <!-- 화면 3: 반납 -->
     <div id="return" class="screen">
-      <button class="back" onclick="show('home')"><span class="arrow">←</span>처음으로</button>
-      <div class="card">
-        <h3>반납할 우산 찾기</h3>
-        <label for="returnSid">대여 시 입력한 학번</label>
-        <input type="text" id="returnSid" placeholder="학번 9자리"
-               inputmode="numeric" maxlength="9" oninput="onlyDigits(this)">
-        <button class="submit green" id="findBtn" onclick="searchRental()">조회하기</button>
-        <p id="returnMsg" class="error"></p>
+      <button class="back" onclick="show('home')"><span>←</span>처음으로</button>
+      <h2>반납할 우산 찾기</h2>
+
+      <div class="field">
+        <label for="returnSid">대여할 때 적은 학번</label>
+        <input type="text" id="returnSid" class="num" placeholder="9자리"
+               inputmode="numeric" maxlength="9" autocomplete="off" oninput="onlyDigits(this)">
       </div>
+
+      <button class="submit giveback" id="findBtn" onclick="searchRental()">조회하기</button>
+      <p id="returnMsg" class="error"></p>
     </div>
 
     <!-- 화면 4: 대여 완료 -->
     <div id="rentDone" class="screen">
-      <div class="card done">
-        <div class="done-icon">✅</div>
-        <h3 id="doneTitle">대여가 완료되었어요!</h3>
-        <table class="info">
-          <tr><th>이름</th>      <td id="doneName"></td></tr>
-          <tr><th>학번</th>      <td id="doneSid"></td></tr>
-          <tr><th>대여일시</th>  <td id="doneTime"></td></tr>
-          <tr><th>반납 기한</th> <td id="doneDue"></td></tr>
-        </table>
-        <div class="warn">
-          <p>⏰ 대여일로부터 <b>일주일 이내에 반납</b>해 주세요</p>
-        </div>
-        <button class="submit blue" onclick="show('home')">처음으로</button>
+      <span class="stamp rent">대여 완료</span>
+      <h2 id="doneTitle">대여가 완료되었어요</h2>
+      <table class="info">
+        <tr><th>이름</th>      <td id="doneName"></td></tr>
+        <tr><th>학번</th>      <td id="doneSid" class="num"></td></tr>
+        <tr><th>대여일시</th>  <td id="doneTime" class="num"></td></tr>
+        <tr><th>반납 기한</th> <td id="doneDue"></td></tr>
+      </table>
+      <div class="note">
+        <p>기한을 넘기면 다음 대여가 어려워집니다.</p>
       </div>
+      <button class="submit ghost" onclick="show('home')">처음으로</button>
     </div>
 
     <!-- 화면 5: 반납 완료 -->
     <div id="returnDone" class="screen">
-      <div class="card done">
-        <div class="done-icon">✅</div>
-        <h3 id="returnDoneTitle"></h3>
-        <table class="info">
-          <tr><th>이름</th>     <td id="returnDoneName"></td></tr>
-          <tr><th>대여일시</th> <td id="returnDoneRented"></td></tr>
-          <tr><th>경과</th>     <td id="returnDoneElapsed"></td></tr>
-          <tr><th>반납일시</th> <td id="returnDoneTime"></td></tr>
-        </table>
-        <button class="submit green" onclick="show('home')">처음으로</button>
-      </div>
+      <span class="stamp giveback">반납 완료</span>
+      <h2 id="returnDoneTitle">반납이 완료되었어요</h2>
+      <table class="info">
+        <tr><th>이름</th>     <td id="returnDoneName"></td></tr>
+        <tr><th>대여일시</th> <td id="returnDoneRented" class="num"></td></tr>
+        <tr><th>경과</th>     <td id="returnDoneElapsed"></td></tr>
+        <tr><th>반납일시</th> <td id="returnDoneTime" class="num"></td></tr>
+      </table>
+      <button class="submit ghost" onclick="show('home')">처음으로</button>
     </div>
 
     <!-- 화면 6: 대여 정보 확인 -->
     <div id="returnInfo" class="screen">
-      <button class="back" onclick="show('return')"><span class="arrow">←</span>다시 조회하기</button>
-      <div class="card">
-        <h3>대여 정보 확인</h3>
-        <table class="info">
-          <tr><th>이름</th>     <td id="infoName"></td></tr>
-          <tr><th>학번</th>     <td id="infoSid"></td></tr>
-          <tr><th>대여일시</th> <td id="infoTime"></td></tr>
-          <tr><th>경과</th>     <td id="infoDays"></td></tr>
-        </table>
-        <button class="submit green" id="returnBtn" onclick="submitReturn()">반납하기</button>
-        <p id="returnInfoMsg" class="error"></p>
-      </div>
+      <button class="back" onclick="show('return')"><span>←</span>다시 조회하기</button>
+      <h2>이 우산이 맞나요?</h2>
+      <table class="info">
+        <tr><th>이름</th>     <td id="infoName"></td></tr>
+        <tr><th>학번</th>     <td id="infoSid" class="num"></td></tr>
+        <tr><th>대여일시</th> <td id="infoTime" class="num"></td></tr>
+        <tr><th>경과</th>     <td id="infoDays"></td></tr>
+      </table>
+      <button class="submit giveback" id="returnBtn" onclick="submitReturn()">반납하기</button>
+      <p id="returnInfoMsg" class="error"></p>
     </div>
   </div>
 
@@ -232,13 +328,13 @@
     function fmtDateTime(d) {
       const parts = dtFmt.formatToParts(d);
       const g = t => parts.find(x => x.type === t).value;
-      return `${g('year')}년 ${g('month')}월 ${g('day')}일 ${g('hour')}:${g('minute')}`;
+      return `${g('year')}.${g('month')}.${g('day')} ${g('hour')}:${g('minute')}`;
     }
 
     function dueText(rented) {
       const due = new Date(midnight(rented).getTime() + 6 * 86400000);
       const p = n => String(n).padStart(2, '0');
-      return `${due.getUTCFullYear()}년 ${p(due.getUTCMonth() + 1)}월 ${p(due.getUTCDate())}일`
+      return `${due.getUTCFullYear()}.${p(due.getUTCMonth() + 1)}.${p(due.getUTCDate())}`
            + ` (${WEEK[due.getUTCDay()]})까지`;
     }
 
@@ -255,6 +351,8 @@
     function show(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
+      document.body.classList.toggle('inner', id !== 'home');
+      window.scrollTo(0, 0);
       if (id === 'rent')   resetRent();
       if (id === 'return') resetReturn();
     }
@@ -324,7 +422,7 @@
         const saved = await getDoc(ref);
         const rentedAt = saved.data().rentedAt ? saved.data().rentedAt.toDate() : new Date();
 
-        document.getElementById('doneTitle').textContent = `${name}님, 대여가 완료되었어요!`;
+        document.getElementById('doneTitle').textContent = `${name}님, 대여가 완료되었어요`;
         document.getElementById('doneName').textContent = name;
         document.getElementById('doneSid').textContent  = sid;
         document.getElementById('doneTime').textContent = fmtDateTime(rentedAt);
@@ -376,7 +474,7 @@
         if (isOverdue(rentedAt, now)) {
           const warn = document.createElement('span');
           warn.className = 'overdue';
-          warn.textContent = '(반납 기한이 지났어요!)';
+          warn.textContent = '반납 기한이 지났어요';
           cell.appendChild(warn);
         }
 
@@ -418,7 +516,7 @@
         await batch.commit();
 
         const rentedAt = data.rentedAt.toDate();
-        document.getElementById('returnDoneTitle').textContent   = `${data.name}님, 반납이 완료되었어요!`;
+        document.getElementById('returnDoneTitle').textContent   = `${data.name}님, 반납이 완료되었어요`;
         document.getElementById('returnDoneName').textContent    = data.name;
         document.getElementById('returnDoneRented').textContent  = fmtDateTime(rentedAt);
         document.getElementById('returnDoneElapsed').textContent = elapsedText(rentedAt, now);
